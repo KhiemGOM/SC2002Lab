@@ -1,4 +1,4 @@
-package lab3.plane;
+package lab6.plane;
 
 import java.util.Scanner;
 

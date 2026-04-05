@@ -1,4 +1,4 @@
-package lab3.plane;
+package lab6.plane;
 
 public class Plane {
     private final PlaneSeat[] seat;

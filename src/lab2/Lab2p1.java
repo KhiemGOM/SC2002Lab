@@ -2,7 +2,7 @@ package lab2;
 
 import java.util.Scanner;
 
-public class Lab2AllTasks {
+public class Lab2p1 {
     public static void main(String[] args) {
         int choice;
         Scanner sc = new Scanner(System.in);

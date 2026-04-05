@@ -1,31 +1,48 @@
 package lab4.sorting;
 
-public class Sorting {
-    public static void selectionSort(Comparable[] list) {
+public class Sorting
+{
+    //-----------------------------------------------------------------
+    // Sorts the specified array of objects using the selection
+    // sort algorithm.
+    //-----------------------------------------------------------------
+    public static void selectionSort(Comparable[] list)
+    {
         int min;
         Comparable temp;
-        for (int index = 0; index < list.length - 1; index++) {
+        for (int index = 0; index < list.length - 1; index++)
+        {
             min = index;
-            for (int scan = index + 1; scan < list.length; scan++) {
-                if (list[scan].compareTo(list[min]) < 0) {
+            for (int scan = index + 1; scan < list.length; scan++)
+                if (list[scan].compareTo(list[min]) < 0)
                     min = scan;
-                }
-            }
+
+            // Swap the values
             temp = list[min];
             list[min] = list[index];
             list[index] = temp;
         }
     }
 
-    public static void insertionSort(Comparable[] list) {
-        for (int i = 1; i < list.length; i++) {
-            Comparable key = list[i];
-            int j = i - 1;
-            while (j >= 0 && key.compareTo(list[j]) > 0) {
-                list[j + 1] = list[j];
-                j--;
+    //-----------------------------------------------------------------
+    // Sorts the specified array of objects using the insertion
+    // sort algorithm.
+    // NOTE: Modified to sort in descending order for Lab 4 Task 3.1(4).
+    //-----------------------------------------------------------------
+    public static void insertionSort(Comparable[] list)
+    {
+        for (int index = 1; index < list.length; index++)
+        {
+            Comparable key = list[index];
+            int position = index;
+
+            // Shift smaller values to the right (descending order)
+            while (position > 0 && key.compareTo(list[position - 1]) > 0)
+            {
+                list[position] = list[position - 1];
+                position--;
             }
-            list[j + 1] = key;
+            list[position] = key;
         }
     }
 }

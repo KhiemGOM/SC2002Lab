@@ -2,24 +2,33 @@ package lab4.sorting;
 
 import java.util.Scanner;
 
-public class Numbers {
-    public static void main(String[] args) {
+public class Numbers
+{
+    // --------------------------------------------
+    // Reads in an array of integers, sorts them,
+    // then prints them in sorted order.
+    // --------------------------------------------
+    public static void main(String[] args)
+    {
+        Integer[] intList; // changed from int[] to Integer[] for Comparable sorting
+        int size;
         Scanner scan = new Scanner(System.in);
-        System.out.print("How many numbers do you want to sort? ");
-        int size = scan.nextInt();
 
-        Integer[] numbers = new Integer[size];
-        for (int i = 0; i < size; i++) {
-            System.out.print("Enter number " + (i + 1) + ": ");
-            numbers[i] = scan.nextInt();
-        }
+        System.out.print("\nHow many integers do you want to sort? ");
+        size = scan.nextInt();
 
-        Sorting.insertionSort(numbers);
+        intList = new Integer[size];
+        System.out.println("\nEnter the numbers...");
+        for (int i = 0; i < size; i++)
+            intList[i] = scan.nextInt();
 
-        System.out.println("Sorted numbers (descending):");
-        for (Integer n : numbers) {
-            System.out.print(n + " ");
-        }
+        // Modified per Lab 4 task to use insertionSort (descending)
+        Sorting.insertionSort(intList);
+
+        System.out.println("\nYour numbers in sorted order...");
+        for (int i = 0; i < size; i++)
+            System.out.print(intList[i] + " ");
+
         System.out.println();
     }
 }
